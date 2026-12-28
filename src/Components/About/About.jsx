@@ -9,8 +9,9 @@ import {
   skillData,
   seminarsData,
   aboutHeader,
+  experienceData,
   educationData,
-} from "../..//Data/aboutData";
+} from "../../Data/aboutData";
 
 class About extends React.Component {
   render() {
@@ -18,7 +19,11 @@ class About extends React.Component {
       <div className="About">
         <Header {...aboutHeader} />
         <Info width={this.props.width} />
-        <Education seminarsData={seminarsData} educationData={educationData} />
+        <Education
+          experienceData={experienceData}
+          seminarsData={seminarsData}
+          educationData={educationData}
+        />
         <Skills width={this.props.width} skillData={skillData} />
       </div>
     );

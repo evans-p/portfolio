@@ -26,8 +26,8 @@ class Heroe extends React.Component {
                     <div className="change_inner">
                       <div className="element">Evans Poulakis</div>
                       <div className="element">an Engineer</div>
-                      <div className="element">a Developer</div>
-                      <div className="element">a Designer</div>
+                      <div className="element">a Java Dev</div>
+                      <div className="element">a Team Player</div>
                     </div>
                   </div>
                 </div>
@@ -35,9 +35,9 @@ class Heroe extends React.Component {
             </div>
 
             <p>
-              I'm a software engineer based in Athens, Greece. Passionate about
-              building beautiful applications carefully trough crafted code and
-              user-centric design.
+              I'm a Java software engineer at Agile Actors, based in Athens,
+              Greece. I build robust, scalable applications with Java and
+              Spring Boot, with a focus on clean code and solid design.
             </p>
             <div className="buttons">
               <Link to="/about">

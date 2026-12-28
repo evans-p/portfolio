@@ -1,7 +1,7 @@
 const aboutHeader = {
   titleMain: "About",
   titleSecondary: "Me",
-  subtitle: "I DESIGN AND CODE BEAUTIFUL THINGS, AND I LOVE WHAT I DO.",
+  subtitle: "I BUILD ROBUST, SCALABLE SOFTWARE, AND I LOVE WHAT I DO.",
 };
 
 const infoDataLeft = [
@@ -12,10 +12,22 @@ const infoDataLeft = [
   ["Languages", "English French"],
 ];
 const infoDataRight = [
-  ["Experience", "Student"],
+  ["Experience", "3+ Years"],
   ["Address", "Athens Greece"],
   ["Phone", "+30 6978 418 570"],
   ["Email", "evanspoulaki@gmail.com"],
+];
+
+const experienceData = [
+  {
+    count: 1,
+    icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2023 - Present",
+    title: "Agile Actors",
+    subtitle: "Java Software Engineer",
+    description:
+      "Building scalable enterprise applications with Java, Spring Boot and Apache Kafka in agile teams.",
+  },
 ];
 
 const educationData = [
@@ -27,86 +39,77 @@ const educationData = [
     subtitle: "Electrical and Computer Engineering Degree",
     description: "Degree Grade 7.27 out of 10",
   },
-  // {
-  //   count: 2,
-  //   icon: <i className="bi bi-calendar-event-fill"></i>,
-  //   date: "2010 - 2022",
-  //   title: "Aristotle University of Thessaloniki",
-  //   subtitle: "Electrical and Computer Engineering Degree",
-  //   description: "Degree Grade 7.27 out of 10",
-  // },
-  // {
-  //   count: 3,
-  //   icon: <i className="bi bi-calendar-event-fill"></i>,
-  //   date: "2010 - 2022",
-  //   title: "Aristotle University of Thessaloniki",
-  //   subtitle: "Electrical and Computer Engineering Degree",
-  //   description: "Degree Grade 7.27 out of 10",
-  // },
 ];
 
 const seminarsData = [
   {
     count: 1,
     icon: <i className="bi bi-calendar-event-fill"></i>,
-    date: "2022",
+    date: "2026",
     title: "Udemy",
-    subtitle: "Complete Java Masterclass",
-    // description: "Degree Grade 7.27 out of 10",
+    subtitle: "Apache Tomcat Server from Beginners to Advanced",
   },
   {
     count: 2,
     icon: <i className="bi bi-calendar-event-fill"></i>,
-    date: "2021",
+    date: "2026",
     title: "Udemy",
-    subtitle: "Build a Backend REST API with Python & Django",
-    // description: "Degree Grade 7.27 out of 10",
+    subtitle: "Practical OpenShift for Developers - OpenShift 4",
   },
   {
     count: 3,
-    date: "2020",
     icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2025",
     title: "Udemy",
-    subtitle: "Master Java Web Services and REST API with Spring Boot",
-    // description: "Degree Grade 7.27 out of 10",
+    subtitle: "Apache Kafka Series - Learn Apache Kafka for Beginners v3",
   },
   {
     count: 4,
-    date: "2019",
     icon: <i className="bi bi-calendar-event-fill"></i>,
-    title: "Udemy",
-    subtitle: "The Modern React Bootcamp",
-    // description: "Degree Grade 7.27 out of 10",
+    date: "2025",
+    title: "Pluralsight",
+    subtitle: "Advanced Java 8 Concurrent Patterns",
   },
   {
     count: 5,
-    date: "2019",
     icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2024",
     title: "Udemy",
-    subtitle: "Python eCommerce Build a Django eCommerce Web Application",
-    // description: "Degree Grade 7.27 out of 10",
+    subtitle: "GitLab CI - A Complete Hands-On for CI/CD Pipelines & DevOps",
   },
   {
     count: 6,
-    date: "2018",
     icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2024",
+    title: "Pluralsight",
+    subtitle: "Spring Framework 5: Using Spring Security OAuth2 Login",
+  },
+  {
+    count: 7,
+    icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2023",
     title: "Udemy",
-    subtitle: "The Python Mega Course Build 10 Real World Applications",
-    // description: "Degree Grade 7.27 out of 10",
+    subtitle: "Spring Boot 3, Spring 6 & Hibernate for Beginners",
+  },
+  {
+    count: 8,
+    icon: <i className="bi bi-calendar-event-fill"></i>,
+    date: "2023",
+    title: "Pluralsight",
+    subtitle: "SOLID Software Design Principles in Java 8",
   },
 ];
 
 const skillData = [
-  ["Python", "75"],
-  ["Java", "60"],
-  ["JavaScript", "55"],
-  ["html", "60"],
-  ["CSS", "60"],
-  ["SQL", "70"],
-  ["ReactJS", "75"],
-  ["Django", "50"],
-  ["Spring", "35"],
-  // ["Illustrator", "25"],
+  ["Java", "85"],
+  ["Spring Boot", "80"],
+  ["PostgreSQL", "75"],
+  ["Apache Kafka", "65"],
+  ["Microservices", "70"],
+  ["OpenShift / Kubernetes", "55"],
+  ["GitLab CI/CD", "65"],
+  ["Linux / Bash", "65"],
+  ["React", "60"],
 ];
 
 export {
@@ -115,5 +118,6 @@ export {
   aboutHeader,
   infoDataLeft,
   infoDataRight,
+  experienceData,
   educationData,
 };

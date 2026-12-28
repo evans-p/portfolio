@@ -9,7 +9,7 @@ const infoDataLeft = [
   ["Last Name", "Poulakis"],
   ["Birthdate", "27 February 92"],
   ["Nationality", "Greek"],
-  ["Languages", "English French"],
+  ["Languages", "Greek English French"],
 ];
 const infoDataRight = [
   ["Experience", "3+ Years"],

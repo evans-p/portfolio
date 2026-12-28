@@ -6,6 +6,35 @@ import MainButton from "../MainButton/MainButton";
 import "./PortfolioModal.css";
 
 class PortfolioModal extends React.Component {
+  // A project has either a single `link` or a list of `links` ({ text, url })
+  renderLinks() {
+    const links =
+      this.props.links ??
+      (this.props.link ? [{ text: "Preview", url: this.props.link }] : []);
+
+    if (links.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="links" style={{ marginBottom: "30px" }}>
+        {links.map((link) => (
+          <a
+            key={link.url}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MainButton
+              text={link.text}
+              icon={<i className="bi bi-box-arrow-up-right"></i>}
+            />
+          </a>
+        ))}
+      </div>
+    );
+  }
+
   render() {
     return (
       <div className="PortfolioModal" ref={this.props.nodeRef}>
@@ -27,18 +56,7 @@ class PortfolioModal extends React.Component {
                     })
                   : null}
               </ul>
-              {this.props.link ? (
-                <a
-                  href={this.props.link}
-                  target="_blank"
-                  style={{ marginBottom: "30px" }}
-                >
-                  <MainButton
-                    text="Preview"
-                    icon={<i className="bi bi-box-arrow-up-right"></i>}
-                  />
-                </a>
-              ) : null}
+              {this.renderLinks()}
             </div>
             {this.props.width >= 950 ? (
               <div className="col d-flex justify-content-end">

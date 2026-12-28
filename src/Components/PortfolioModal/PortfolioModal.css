@@ -79,3 +79,9 @@
     font-size: 14px;
   }
 }
+
+.PortfolioModal .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}

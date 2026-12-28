@@ -8,7 +8,7 @@ import "./PortfolioModal.css";
 class PortfolioModal extends React.Component {
   render() {
     return (
-      <div className="PortfolioModal">
+      <div className="PortfolioModal" ref={this.props.nodeRef}>
         <div className="wrapper">
           <img src={this.props.img} alt={this.props.title} />
           <div className="row">

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Routes, Route, useLocation } from "react-router";
 import { SwitchTransition, CSSTransition } from "react-transition-group";
 import emailjs from "@emailjs/browser";
 import { useSnackbar } from "notistack";
@@ -17,7 +17,33 @@ import { mailJSData } from "./Data/mailJSData";
 
 import "./App.css";
 
-export default function App(props) {
+const PAGE_TITLES = {
+  "/": "Evans Poulakis",
+  "/portfolio": "Portfolio - Evans Poulakis",
+  "/about": "About - Evans Poulakis",
+  "/contact": "Contact - Evans Poulakis",
+};
+
+// Each page gets its own DOM ref so CSSTransition never needs findDOMNode
+// (removed in React 19). SwitchTransition passes its transition props through.
+function PageTransition({ children, ...transitionProps }) {
+  const nodeRef = useRef(null);
+  return (
+    <CSSTransition
+      {...transitionProps}
+      nodeRef={nodeRef}
+      classNames="page"
+      timeout={300}
+      unmountOnExit
+    >
+      <div ref={nodeRef} className="page">
+        {children}
+      </div>
+    </CSSTransition>
+  );
+}
+
+export default function App() {
   const [width, setWdith] = useState(window.innerWidth);
   const [loaded, setLoaded] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -28,36 +54,11 @@ export default function App(props) {
   const location = useLocation();
   const { enqueueSnackbar } = useSnackbar();
 
-  const homeRef = React.useRef();
-  const aboutRef = React.useRef();
-  const portfolioRef = React.useRef();
-  const contactRef = React.useRef();
-  const errorRef = React.useRef();
+  const pageTitle = PAGE_TITLES[location.pathname] ?? "Error - Evans Poulakis";
 
-  let nodeRef = null;
-
-  switch (location.pathname) {
-    case "/":
-      window.document.title = "Evans Poulakis";
-      nodeRef = homeRef;
-      break;
-    case "/portfolio":
-      window.document.title = "Portfolio - Evans Poulakis";
-      nodeRef = portfolioRef;
-      break;
-    case "/about":
-      window.document.title = "About - Evans Poulakis";
-      nodeRef = aboutRef;
-      break;
-    case "/contact":
-      window.document.title = "Contact - Evans Poulakis";
-      nodeRef = contactRef;
-      break;
-    default:
-      window.document.title = "Error - Evans Poulakis";
-      nodeRef = errorRef;
-      break;
-  }
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
 
   const openModal = (data) => {
     setModalOpen(true);
@@ -69,16 +70,20 @@ export default function App(props) {
   };
 
   useEffect(() => {
+    const handleWindowResize = () => {
+      setWdith(window.innerWidth);
+    };
     window.addEventListener("resize", handleWindowResize);
 
-    setTimeout(() => {
+    const loaderTimeout = setTimeout(() => {
       setLoaded(true);
     }, 2000);
-  }, []);
 
-  const handleWindowResize = () => {
-    setWdith(window.innerWidth);
-  };
+    return () => {
+      window.removeEventListener("resize", handleWindowResize);
+      clearTimeout(loaderTimeout);
+    };
+  }, []);
 
   const validateContactData = () => {
     let errors = [];
@@ -117,7 +122,7 @@ export default function App(props) {
           message: message,
           from_email: email,
         },
-        mailJSData.publicKey
+        { publicKey: mailJSData.publicKey }
       )
       .then(
         (response) => {
@@ -130,6 +135,8 @@ export default function App(props) {
           setMessage("");
         },
         (err) => {
+          // EmailJS rejects with { status, text }; text explains the failure
+          console.error("EmailJS send failed:", err?.status, err?.text ?? err);
           enqueueSnackbar("An error has occured, please try again later.");
         }
       );
@@ -146,15 +153,8 @@ export default function App(props) {
         />
       ) : null}
       <SwitchTransition>
-        <CSSTransition
-          key={location.pathname}
-          nodeRef={nodeRef}
-          classNames="page"
-          timeout={300}
-          unmountOnExit
-        >
-          <div ref={nodeRef} className="page">
-            <Routes location={location.pathname}>
+        <PageTransition key={location.pathname}>
+          <Routes location={location.pathname}>
               <Route
                 path="/"
                 element={<Home width={width} loaded={loaded} />}
@@ -191,8 +191,7 @@ export default function App(props) {
               />
               <Route path="*" element={<Error />} />
             </Routes>
-          </div>
-        </CSSTransition>
+        </PageTransition>
       </SwitchTransition>
     </div>
   );

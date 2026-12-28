@@ -1,26 +1,16 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { HashRouter as Router } from "react-router";
-import { SnackbarProvider } from "notistack";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource-variable/manrope/wght.css";
 
 import App from "./App";
 
-import "./index.css";
+import "./styles/menu.css";
+import "./styles/site.css";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
-  <React.StrictMode>
-    <Router>
-      <SnackbarProvider
-        maxSnack={2}
-        autoHideDuration={2000}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "center",
-        }}
-      >
-        <App />
-      </SnackbarProvider>
-    </Router>
-  </React.StrictMode>
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
 );

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <rect width="1600" height="900" fill="#222"/>
-  <rect x="0" y="0" width="16" height="900" fill="#ffb400"/>
-  <text x="120" y="380" font-family="Poppins, Arial, sans-serif" font-size="120" font-weight="700" fill="#eee">pkmn-engine</text>
-  <text x="124" y="470" font-family="Poppins, Arial, sans-serif" font-size="44" fill="#ffb400">Game data engine, work in progress</text>
-  <text x="124" y="560" font-family="'Courier New', monospace" font-size="36" fill="#999">Java · Maven multi-module · Web scraping</text>
-</svg>

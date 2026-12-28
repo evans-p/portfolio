@@ -10,6 +10,9 @@ import "./Portfolio.css";
 import { portfolioData, portfolioHeader } from "../../Data/porfolioData";
 
 class Portfolio extends React.Component {
+  overlayRef = React.createRef();
+  modalRef = React.createRef();
+
   componentDidMount() {
     this.props.closeModal();
   }
@@ -115,23 +118,28 @@ class Portfolio extends React.Component {
         <div className="container">{this.renderPortfolioItems()}</div>
         <CSSTransition
           in={this.props.modalOpen}
-          nodeRef={React.createRef()}
+          nodeRef={this.overlayRef}
           timeout={300}
           classNames="fade"
           unmountOnExit
         >
-          <div className="overlay" onClick={this.props.closeModal}></div>
+          <div
+            ref={this.overlayRef}
+            className="overlay"
+            onClick={this.props.closeModal}
+          ></div>
         </CSSTransition>
 
         <CSSTransition
           in={this.props.modalOpen}
-          nodeRef={this.nodeRef}
+          nodeRef={this.modalRef}
           timeout={300}
           classNames="slide-in"
           unmountOnExit
         >
           <PortfolioModal
             {...this.props.modalData}
+            nodeRef={this.modalRef}
             width={this.props.width}
             closeModal={this.props.closeModal}
           />

@@ -122,7 +122,7 @@ export default function App() {
           message: message,
           from_email: email,
         },
-        mailJSData.publicKey
+        { publicKey: mailJSData.publicKey }
       )
       .then(
         (response) => {
@@ -135,6 +135,8 @@ export default function App() {
           setMessage("");
         },
         (err) => {
+          // EmailJS rejects with { status, text }; text explains the failure
+          console.error("EmailJS send failed:", err?.status, err?.text ?? err);
           enqueueSnackbar("An error has occured, please try again later.");
         }
       );
